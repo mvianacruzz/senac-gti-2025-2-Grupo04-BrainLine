@@ -1,0 +1,13 @@
+# Ignorar dependências pesadas (Node.js)
+node_modules/
+npm-debug.log
+
+# Ignorar arquivos compilados (Python)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Ignorar segredos e ambiente local
+.env
+.DS_Store

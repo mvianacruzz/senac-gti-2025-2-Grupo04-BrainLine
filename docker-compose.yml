@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  content-analysis:
+    build: ./content-analysis
+    image: mvianacruz/brainline:content-analysis-v1  # <--- Mudou aqui
+    ports:
+      - "8001:8000"
+    environment:
+      - PORT=8000
+    networks:
+      - brainline-net
+
+  user-profile:
+    build: ./user-profile
+    image: mvianacruz/brainline:user-profile-v1      # <--- Mudou aqui
+    ports:
+      - "8002:3000"
+    networks:
+      - brainline-net
+
+  recommender:
+    build: ./recommender
+    image: mvianacruz/brainline:recommender-v1       # <--- Mudou aqui
+    ports:
+      - "8003:8000"
+    networks:
+      - brainline-net
+
+  feed:
+    build: ./feed
+    image: mvianacruz/brainline:feed-v1              # <--- Mudou aqui
+    ports:
+      - "8004:3000"
+    networks:
+      - brainline-net
+
+networks:
+  brainline-net:
+    driver: bridge
